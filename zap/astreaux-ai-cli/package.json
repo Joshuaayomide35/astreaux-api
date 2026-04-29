@@ -1,0 +1,23 @@
+{
+  "name": "astreaux-ai",
+  "version": "1.0.8",
+  "description": "Astreaux is a AI conversational platform built for users to keep track of leads",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest --testTimeout 10000"
+  },
+  "engines": {
+    "node": ">=v18",
+    "npm": ">=5.6.0"
+  },
+  "dependencies": {
+    "zapier-platform-core": "18.0.0"
+  },
+  "devDependencies": {
+    "jest": "^29.6.0"
+  },
+  "private": true,
+  "zapier": {
+    "convertedByCLIVersion": "18.0.0"
+  }
+}

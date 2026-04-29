@@ -1,0 +1,118 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: astreaux-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: astreaux_ai
+      POSTGRES_USER: astreaux_user
+      POSTGRES_PASSWORD: astreaux_password
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U astreaux_user"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Astreaux AI Backend
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: base  # Use 'base' for development, 'production' for prod
+    container_name: astreaux-api
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      # Database Configuration
+      DB_NAME: astreaux_ai
+      DB_USER: astreaux_user
+      DB_PASS: astreaux_password
+      DB_HOST: postgres
+      DATABASE_URL: postgresql://astreaux_user:astreaux_password@postgres:5432/astreaux_ai
+
+      # Server Configuration
+      NODE_ENV: development
+      PORT: 3001
+      API_URL: http://localhost:3001
+
+      # Authentication (CHANGE IN PRODUCTION!)
+      SECRET_KEY: change-this-secret-key-in-production
+      ADMIN_TOKEN: change-this-admin-token-in-production
+      INTERNAL_USER_IDS: ""
+
+      # Frontend URL
+      FRONT_APP_URL: http://localhost:3000
+
+      # Admin Account
+      ADMIN_EMAIL: admin@example.com
+      ADMIN_PASSWORD: admin123
+
+      # Email Configuration (optional - configure if using Mailgun)
+      SENDER_EMAIL: noreply@example.com
+      MAILGUN_DOMAIN: ""
+      MAILGUN_API_KEY: ""
+
+      # Stripe (optional)
+      STRIPE_SECRET_KEY: ""
+
+      # Twilio (optional)
+      TWILIO_ASID: ""
+      TWILIO_AUTH_TOKEN: ""
+
+      # OpenAI (optional)
+      OPENAI_API_KEY: ""
+
+      # Other integrations (optional)
+      FACEBOOK_CLIENT_ID: ""
+      FACEBOOK_CLIENT_SECRET: ""
+      HUBSPOT_CLIENT_ID: ""
+      HUBSPOT_CLIENT_SECRET: ""
+      CALENDLY_CLIENT_ID: ""
+      CALENDLY_CLIENT_SECRET: ""
+
+      # Logging
+      LOG_LEVEL: info
+      IS_DB_LOG_ENABLED: "true"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      # Mount source code for development (hot reload)
+      - .:/app
+      - /app/node_modules
+      # Mount uploads directory
+      - ./public:/app/public
+    command: >
+      sh -c "
+        echo 'Waiting for database...' &&
+        sleep 10 &&
+        echo 'Running migrations...' &&
+        npm run migrate &&
+        echo 'Starting server...' &&
+        npm run dev
+      "
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3001/api-docs', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  default:
+    name: astreaux-network
+

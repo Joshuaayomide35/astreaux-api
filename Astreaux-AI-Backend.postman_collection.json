@@ -1,0 +1,1623 @@
+{
+  "info": {
+    "name": "Astreaux AI Backend API",
+    "description": "Complete API documentation for Astreaux AI Backend - Marketing automation platform",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "astreaux-ai-backend"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://app.astreaux.ai",
+      "type": "string"
+    },
+    {
+      "key": "accessToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "refreshToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"SecurePass123!\",\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"phoneNumber\": \"+1234567890\",\n  \"country\": \"USA\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "register"]
+            },
+            "description": "Register a new user account"
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('accessToken', jsonData.accessToken);",
+                  "    pm.collectionVariables.set('refreshToken', jsonData.refreshToken);",
+                  "    pm.collectionVariables.set('userId', jsonData.userId);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"SecurePass123!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "login"]
+            },
+            "description": "Login with email and password to get access tokens"
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth-token-refresh",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth-token-refresh"]
+            },
+            "description": "Refresh access token using refresh token"
+          }
+        },
+        {
+          "name": "Forgot Password",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/forgot-password",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "forgot-password"]
+            },
+            "description": "Send forgot password email"
+          }
+        },
+        {
+          "name": "Get Reset Token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/forgot-password-token?token=RESET_TOKEN_HERE",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "forgot-password-token"],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "RESET_TOKEN_HERE"
+                }
+              ]
+            },
+            "description": "Validate reset password token"
+          }
+        },
+        {
+          "name": "Reset Password",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"RESET_TOKEN_HERE\",\n  \"password\": \"NewSecurePass123!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reset-password",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reset-password"]
+            },
+            "description": "Reset password using token"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"newuser@example.com\",\n  \"password\": \"SecurePass123!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users"]
+            },
+            "description": "Create a new user"
+          }
+        },
+        {
+          "name": "Get All Users",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users"]
+            },
+            "description": "Get all users (requires authentication)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Profile",
+      "item": [
+        {
+          "name": "Get Profile",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/profiles/{{userId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profiles", "{{userId}}"]
+            },
+            "description": "Get user profile by userId"
+          }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"companyName\": \"Example Inc\",\n  \"jobPosition\": \"Developer\",\n  \"phoneNumber\": \"+1234567890\",\n  \"country\": \"USA\",\n  \"address\": \"123 Main St\",\n  \"linkedinUrl\": \"https://linkedin.com/in/johndoe\",\n  \"about\": \"Software developer\",\n  \"campaignContext\": \"Marketing context\",\n  \"emailExample\": [\n    {\n      \"emailText\": \"example@email.com\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/profiles/{{userId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profiles", "{{userId}}"]
+            },
+            "description": "Update user profile"
+          }
+        },
+        {
+          "name": "Upload Avatar",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "avatar",
+                  "type": "file",
+                  "src": "/path/to/image.jpg",
+                  "description": "User avatar image"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/profiles/{{userId}}/avatar",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profiles", "{{userId}}", "avatar"]
+            },
+            "description": "Upload user avatar"
+          }
+        },
+        {
+          "name": "Delete Avatar",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/profiles/{{userId}}/avatar",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profiles", "{{userId}}", "avatar"]
+            },
+            "description": "Delete user avatar"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Agents",
+      "item": [
+        {
+          "name": "Create Agent",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sales Agent\",\n  \"email\": \"agent@example.com\",\n  \"title\": \"Senior Sales Representative\",\n  \"country\": \"USA\",\n  \"city\": \"New York\",\n  \"biography\": \"Experienced sales professional\",\n  \"feedback\": \"Great feedback\",\n  \"tone\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/agents",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "agents"]
+            },
+            "description": "Create a new AI agent persona"
+          }
+        },
+        {
+          "name": "Get My Agents",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/agents/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "agents", "me"]
+            },
+            "description": "Get all agents for authenticated user"
+          }
+        },
+        {
+          "name": "Get Agent by ID",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/agents/:agentId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "agents", ":agentId"],
+              "variable": [
+                {
+                  "key": "agentId",
+                  "value": "AGENT_UUID_HERE"
+                }
+              ]
+            },
+            "description": "Get agent details by ID"
+          }
+        },
+        {
+          "name": "Update Agent",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Sales Agent\",\n  \"biography\": \"Updated biography\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/agents/:agentId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "agents", ":agentId"],
+              "variable": [
+                {
+                  "key": "agentId",
+                  "value": "AGENT_UUID_HERE"
+                }
+              ]
+            },
+            "description": "Update agent information"
+          }
+        },
+        {
+          "name": "Delete Agent",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/agents/:agentId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "agents", ":agentId"],
+              "variable": [
+                {
+                  "key": "agentId",
+                  "value": "AGENT_UUID_HERE"
+                }
+              ]
+            },
+            "description": "Delete an agent"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Campaigns",
+      "item": [
+        {
+          "name": "Create Campaign",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Summer Campaign\",\n  \"platforms\": [\"email\", \"sms\"],\n  \"agentId\": \"AGENT_UUID_HERE\",\n  \"initialMessage\": \"Hello! How can I help you?\",\n  \"startDate\": \"2024-01-01\",\n  \"endDate\": \"2024-12-31\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/campaigns",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "campaigns"]
+            },
+            "description": "Create a new marketing campaign"
+          }
+        },
+        {
+          "name": "Get My Campaigns",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/campaigns/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "campaigns", "me"]
+            },
+            "description": "Get all campaigns for authenticated user"
+          }
+        },
+        {
+          "name": "Get Campaign by ID",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/campaigns/:campaignId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "campaigns", ":campaignId"],
+              "variable": [
+                {
+                  "key": "campaignId",
+                  "value": "CAMPAIGN_UUID_HERE"
+                }
+              ]
+            },
+            "description": "Get campaign details by ID"
+          }
+        },
+        {
+          "name": "Update Campaign",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Campaign Name\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/campaigns/:campaignId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "campaigns", ":campaignId"],
+              "variable": [
+                {
+                  "key": "campaignId",
+                  "value": "CAMPAIGN_UUID_HERE"
+                }
+              ]
+            },
+            "description": "Update campaign information"
+          }
+        },
+        {
+          "name": "Delete Campaign",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/campaigns/:campaignId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "campaigns", ":campaignId"],
+              "variable": [
+                {
+                  "key": "campaignId",
+                  "value": "CAMPAIGN_UUID_HERE"
+                }
+              ]
+            },
+            "description": "Delete a campaign"
+          }
+        },
+        {
+          "name": "Change Campaign Status",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"ACTIVE\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/campaigns/:campaignId/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "campaigns", ":campaignId", "status"],
+              "variable": [
+                {
+                  "key": "campaignId",
+                  "value": "CAMPAIGN_UUID_HERE"
+                }
+              ]
+            },
+            "description": "Change campaign status (NEW, ACTIVE, PAUSED, ENDED)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Leads",
+      "item": [
+        {
+          "name": "Get Leads by Customer ID",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/leads/:customerId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "leads", ":customerId"],
+              "variable": [
+                {
+                  "key": "customerId",
+                  "value": "CUSTOMER_UUID_HERE"
+                }
+              ]
+            },
+            "description": "Get leads with tags by customer ID"
+          }
+        },
+        {
+          "name": "Delete Lead",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/leads/:leadId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "leads", ":leadId"],
+              "variable": [
+                {
+                  "key": "leadId",
+                  "value": "LEAD_UUID_HERE"
+                }
+              ]
+            },
+            "description": "Delete a lead by ID"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Chats",
+      "item": [
+        {
+          "name": "Get Campaign Chats",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/chats/campaign/:campaignId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "chats", "campaign", ":campaignId"],
+              "variable": [
+                {
+                  "key": "campaignId",
+                  "value": "CAMPAIGN_UUID_HERE"
+                }
+              ]
+            },
+            "description": "Get all chats for a campaign"
+          }
+        },
+        {
+          "name": "Get My Chats",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/chats/me?filterBy=status&value=active",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "chats", "me"],
+              "query": [
+                {
+                  "key": "filterBy",
+                  "value": "status"
+                },
+                {
+                  "key": "value",
+                  "value": "active"
+                }
+              ]
+            },
+            "description": "Get all chats for authenticated user with optional filters"
+          }
+        },
+        {
+          "name": "Get Chat by ID",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/chats/:chatId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "chats", ":chatId"],
+              "variable": [
+                {
+                  "key": "chatId",
+                  "value": "CHAT_UUID_HERE"
+                }
+              ]
+            },
+            "description": "Get chat with messages by ID"
+          }
+        },
+        {
+          "name": "Change Chat Control",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"control\": \"human\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/chats/:chatId/control",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "chats", ":chatId", "control"],
+              "variable": [
+                {
+                  "key": "chatId",
+                  "value": "CHAT_UUID_HERE"
+                }
+              ]
+            },
+            "description": "Change chat control (AI or human)"
+          }
+        },
+        {
+          "name": "Get Chat Summary",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/chats/:chatId/summary",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "chats", ":chatId", "summary"],
+              "variable": [
+                {
+                  "key": "chatId",
+                  "value": "CHAT_UUID_HERE"
+                }
+              ]
+            },
+            "description": "Get cached summary of a chat conversation"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tags",
+      "item": [
+        {
+          "name": "Get User Tags",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tags/users/:userId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tags", "users", ":userId"],
+              "variable": [
+                {
+                  "key": "userId",
+                  "value": "USER_UUID_HERE"
+                }
+              ]
+            },
+            "description": "Get all tags for a user"
+          }
+        },
+        {
+          "name": "Create Tag",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hot Lead\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/tags/users/:userId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tags", "users", ":userId"],
+              "variable": [
+                {
+                  "key": "userId",
+                  "value": "USER_UUID_HERE"
+                }
+              ]
+            },
+            "description": "Create a new tag for a user"
+          }
+        },
+        {
+          "name": "Get Lead Tags",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tags/leads/:leadId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tags", "leads", ":leadId"],
+              "variable": [
+                {
+                  "key": "leadId",
+                  "value": "LEAD_UUID_HERE"
+                }
+              ]
+            },
+            "description": "Get all tags associated with a lead"
+          }
+        },
+        {
+          "name": "Add Tag to Lead",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tagId\": \"TAG_UUID_HERE\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/tags/leads/:leadId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tags", "leads", ":leadId"],
+              "variable": [
+                {
+                  "key": "leadId",
+                  "value": "LEAD_UUID_HERE"
+                }
+              ]
+            },
+            "description": "Add a tag to a lead"
+          }
+        },
+        {
+          "name": "Remove Tag from Lead",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tags/leads/:leadId/tags/:tagId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tags", "leads", ":leadId", "tags", ":tagId"],
+              "variable": [
+                {
+                  "key": "leadId",
+                  "value": "LEAD_UUID_HERE"
+                },
+                {
+                  "key": "tagId",
+                  "value": "TAG_UUID_HERE"
+                }
+              ]
+            },
+            "description": "Remove a tag from a lead"
+          }
+        },
+        {
+          "name": "Delete Tag",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tags/:tagId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tags", ":tagId"],
+              "variable": [
+                {
+                  "key": "tagId",
+                  "value": "TAG_UUID_HERE"
+                }
+              ]
+            },
+            "description": "Delete a tag"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Subscription Plans",
+      "item": [
+        {
+          "name": "Create Subscription Plan",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Pro Plan\",\n  \"description\": \"Professional plan\",\n  \"price\": \"99.99\",\n  \"interval\": \"month\",\n  \"trialPeriodDays\": 7,\n  \"isTrialPeriodAllowed\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/subscriptionPlans",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "subscriptionPlans"]
+            },
+            "description": "Create a new subscription plan (admin only)"
+          }
+        },
+        {
+          "name": "Get All Subscription Plans",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/subscriptionPlans",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "subscriptionPlans"]
+            },
+            "description": "Get all available subscription plans"
+          }
+        },
+        {
+          "name": "Get Subscription Plan by ID",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/subscriptionPlans/:planId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "subscriptionPlans", ":planId"],
+              "variable": [
+                {
+                  "key": "planId",
+                  "value": "PLAN_UUID_HERE"
+                }
+              ]
+            },
+            "description": "Get subscription plan by ID"
+          }
+        },
+        {
+          "name": "Update Subscription Plan",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Plan\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/subscriptionPlans/:planId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "subscriptionPlans", ":planId"],
+              "variable": [
+                {
+                  "key": "planId",
+                  "value": "PLAN_UUID_HERE"
+                }
+              ]
+            },
+            "description": "Update subscription plan (admin only)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Subscriptions",
+      "item": [
+        {
+          "name": "Subscribe to Plan",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"planId\": \"PLAN_UUID_HERE\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/subscriptions",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "subscriptions"]
+            },
+            "description": "Subscribe to a subscription plan"
+          }
+        },
+        {
+          "name": "Get My Subscription",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/subscriptions/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "subscriptions", "me"]
+            },
+            "description": "Get current user subscription"
+          }
+        },
+        {
+          "name": "Cancel Subscription",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/subscriptions/:subscriptionId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "subscriptions", ":subscriptionId"],
+              "variable": [
+                {
+                  "key": "subscriptionId",
+                  "value": "SUBSCRIPTION_UUID_HERE"
+                }
+              ]
+            },
+            "description": "Cancel a subscription"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Stats & Analytics",
+      "item": [
+        {
+          "name": "Get Conversational Leads Stats",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/stats/conversationalLeads/users/:userId?start=2024-01-01&end=2024-12-31&group=day",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "stats", "conversationalLeads", "users", ":userId"],
+              "query": [
+                {
+                  "key": "start",
+                  "value": "2024-01-01"
+                },
+                {
+                  "key": "end",
+                  "value": "2024-12-31"
+                },
+                {
+                  "key": "group",
+                  "value": "day"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "userId",
+                  "value": "USER_UUID_HERE"
+                }
+              ]
+            },
+            "description": "Get conversational leads statistics for a user"
+          }
+        },
+        {
+          "name": "Get Analytics Stats",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/stats/analytics/users/:userId?start=2024-01-01&end=2024-12-31",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "stats", "analytics", "users", ":userId"],
+              "query": [
+                {
+                  "key": "start",
+                  "value": "2024-01-01"
+                },
+                {
+                  "key": "end",
+                  "value": "2024-12-31"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "userId",
+                  "value": "USER_UUID_HERE"
+                }
+              ]
+            },
+            "description": "Get analytics statistics for a user"
+          }
+        },
+        {
+          "name": "Get Dashboard Stats",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/stats/dashboard/users/:userId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "stats", "dashboard", "users", ":userId"],
+              "variable": [
+                {
+                  "key": "userId",
+                  "value": "USER_UUID_HERE"
+                }
+              ]
+            },
+            "description": "Get dashboard statistics for a user"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Import",
+      "item": [
+        {
+          "name": "Import CSV File",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "import",
+                  "type": "file",
+                  "src": "/path/to/file.csv",
+                  "description": "CSV file to import"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/import/file",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "import", "file"]
+            },
+            "description": "Import leads from CSV file"
+          }
+        },
+        {
+          "name": "Import HubSpot Leads",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"HUBSPOT_AUTH_CODE_HERE\",\n  \"user\": \"USER_UUID_HERE\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/import/hubspot",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "import", "hubspot"]
+            },
+            "description": "Import leads from HubSpot"
+          }
+        },
+        {
+          "name": "Import Campaign Data",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "import",
+                  "type": "file",
+                  "src": "/path/to/file.pdf",
+                  "description": "PDF, DOC, TXT file to import"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/import/campaigns/:campaignId/data/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "import", "campaigns", ":campaignId", "data", ""],
+              "variable": [
+                {
+                  "key": "campaignId",
+                  "value": "CAMPAIGN_UUID_HERE"
+                }
+              ]
+            },
+            "description": "Import attachment data to campaign"
+          }
+        },
+        {
+          "name": "Validate File",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "import",
+                  "type": "file",
+                  "src": "/path/to/file.pdf",
+                  "description": "File to validate"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/import/data/validation",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "import", "data", "validation"]
+            },
+            "description": "Validate file before import"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Integrations",
+      "item": [
+        {
+          "name": "Calendly - Get Auth URL",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/integration/calendly/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "integration", "calendly", "auth", "login"]
+            },
+            "description": "Get Calendly authorization URL"
+          }
+        },
+        {
+          "name": "Calendly - Logout",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/integration/calendly/auth/logout",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "integration", "calendly", "auth", "logout"]
+            },
+            "description": "Logout from Calendly integration"
+          }
+        },
+        {
+          "name": "Facebook - Get Leads",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/integration/facebook/leads",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "integration", "facebook", "leads"]
+            },
+            "description": "Get Facebook form leads"
+          }
+        },
+        {
+          "name": "HubSpot - Auth URL",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/integration/hubspot/auth-url",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "integration", "hubspot", "auth-url"]
+            },
+            "description": "Get HubSpot authorization URL"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Phone Numbers",
+      "item": [
+        {
+          "name": "Get Available Numbers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/phone-numbers",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "phone-numbers"]
+            },
+            "description": "Get available Twilio phone numbers"
+          }
+        },
+        {
+          "name": "Add Number to Campaign",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"number\": \"+1234567890\",\n  \"campaignId\": \"CAMPAIGN_UUID_HERE\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/phone-numbers",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "phone-numbers"]
+            },
+            "description": "Add phone number to campaign"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Feedbacks",
+      "item": [
+        {
+          "name": "Submit Feedback",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Feature Request\",\n  \"message\": \"Please add this feature\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/feedbacks",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "feedbacks"]
+            },
+            "description": "Submit user feedback"
+          }
+        }
+      ]
+    }
+  ]
+}
+

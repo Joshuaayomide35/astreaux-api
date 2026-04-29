@@ -1,0 +1,77 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Node
+node_modules
+npm-debug.log
+yarn-error.log
+yarn.lock
+package-lock.json
+
+# Environment
+.env
+.env.*
+!.env.example
+!.env.local.example
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build files
+dist
+build
+*.map
+
+# Documentation
+*.md
+!README.md
+POSTMAN_GUIDE.md
+HOSTING_GUIDE.md
+QUICK_START.md
+README_DEPLOYMENT.md
+
+# CI/CD
+.github
+.gitlab-ci.yml
+.travis.yml
+
+# Test files
+__tests__
+*.test.js
+*.spec.js
+test
+tests
+
+# Coverage
+coverage
+.nyc_output
+
+# Logs
+logs
+*.log
+
+# Temporary files
+tmp
+temp
+*.tmp
+
+# Postman collection (optional - uncomment to exclude)
+# Astreaux-AI-Backend.postman_collection.json
+
+# Uploads (don't copy uploads to image)
+public/uploads
+uploads
+
+# ERD
+erd.svg
+
